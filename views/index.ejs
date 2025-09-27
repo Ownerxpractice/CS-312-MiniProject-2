@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check UV Index</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Do you need sunscreen today?</h1>
+        <form action="/check-uv" method="POST">
+            <label>Latitude: <input type="text" name="lat" required></label><br>
+            <label>Longitude: <input type="text" name="lng" required></label><br>
+            <button type="submit" class="btn">Check UV</button>
+        </form>
+    </div>
+</body>
+</html>

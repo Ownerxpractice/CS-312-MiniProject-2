@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UV Index Result</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>UV Index at (<%= lat %>, <%= lng %>)</h1>
+        <p><strong>UV Index:</strong> <%= uv %></p>
+        <h2><%= advice %></h2>
+        <a href="/" class="btn">Check Another Location</a>
+    </div>
+</body>
+</html>
