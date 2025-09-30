@@ -4,14 +4,12 @@ const path = require('path');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 
-// Middleware
 app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.urlencoded({ extended: true })); // to parse form data
+app.use(express.urlencoded({ extended: true }));
 app.set('view engine', 'ejs');
 
-// Routes
+// route to index
 app.get('/', (req, res) => {
     res.render('index');
 });
@@ -28,17 +26,11 @@ app.post('/check-uv', async (req, res) => {
         const uv = response.data.result.uv;
 
         let advice = '';
-        if (uv < 3) {
-            advice = "Low UV. No sunscreen needed today.";
-        } else if (uv < 6) {
-            advice = "Moderate UV. Consider sunscreen.";
-        } else if (uv < 8) {
-            advice = "High UV. Apply sunscreen!";
-        } else if (uv < 11) {
-            advice = "Very High UV. Definitely use sunscreen!";
-        } else {
-            advice = "Extreme UV! Avoid going out or wear strong protection!";
-        }
+        if (uv < 3) advice = "Low UV. No sunscreen needed today.";
+        else if (uv < 6) advice = "Moderate UV. Consider sunscreen.";
+        else if (uv < 8) advice = "High UV. Apply sunscreen!";
+        else if (uv < 11) advice = "Very High UV. Definitely use sunscreen!";
+        else advice = "Extreme UV! Avoid going out or wear strong protection!";
 
         res.render('result', { uv, advice, lat, lng });
     } catch (err) {
@@ -47,6 +39,4 @@ app.post('/check-uv', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+module.exports = app;
